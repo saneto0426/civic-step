@@ -3,10 +3,8 @@ import type { View } from "../_data/types";
 
 export default function Footer({
   navigate,
-  startQuiz,
 }: {
   navigate: (v: View) => void;
-  startQuiz: () => void;
 }) {
   return (
     <footer className="bg-[#082e22] px-5 py-14 text-white md:px-8">
@@ -30,11 +28,11 @@ export default function Footer({
           <button onClick={() => navigate("home")} className="hover:text-white">
             ホーム
           </button>
-          <button
-            onClick={startQuiz}
-            className="hover:text-white"
-          >
+          <button onClick={() => navigate("search")} className="hover:text-white">
             活動を探す
+          </button>
+          <button onClick={() => navigate("all")} className="hover:text-white">
+            すべての活動
           </button>
           <button
             onClick={() => navigate("saved")}

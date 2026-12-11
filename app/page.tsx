@@ -10,6 +10,8 @@ import Home from "./_components/Home";
 import Quiz from "./_components/Quiz";
 import Results from "./_components/Results";
 import Saved from "./_components/Saved";
+import SearchActivities from "./_components/SearchActivities";
+import AllActivities from "./_components/AllActivities";
 import { quiz, type Activity } from "./_data/mock-data";
 import type { View } from "./_data/types";
 
@@ -22,7 +24,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | number | null>(null);
   const [saved, setSaved] = useState<(string | number)[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [resultsMode, setResultsMode] = useState<"all" | "matched">("all");
+  const [detailBack, setDetailBack] = useState<View>("all");
 
   // Supabaseから活動データと口コミを取得して同期
   useEffect(() => {
@@ -98,18 +100,11 @@ export default function App() {
   }, [view]);
 
   const ranked = rankActivities(dbActivities, answers);
-  const resultActivities =
-    resultsMode === "all" ? dbActivities : ranked.slice(0, 3);
   const selected = ranked.find((a) => a.id === selectedId) || ranked[0];
 
   const navigate = (next: View) => {
     setView(next);
     setMobileMenu(false);
-  };
-
-  const openAll = () => {
-    setResultsMode("all");
-    navigate("results");
   };
 
   const startQuiz = () => {
@@ -125,12 +120,12 @@ export default function App() {
     if (quizStep < quiz.length - 1) {
       setTimeout(() => setQuizStep(quizStep + 1), 140);
     } else {
-      setResultsMode("matched");
       setTimeout(() => navigate("results"), 220);
     }
   };
 
   const openDetail = (activity: Activity) => {
+    setDetailBack(view);
     setSelectedId(activity.id);
     navigate("detail");
   };
@@ -165,7 +160,24 @@ export default function App() {
             {view === "home" && (
               <Home
                 activities={ranked}
-                openAll={openAll}
+                openAll={() => navigate("all")}
+                startQuiz={startQuiz}
+                openDetail={openDetail}
+              />
+            )}
+            {view === "search" && (
+              <SearchActivities
+                activities={dbActivities}
+                saved={saved}
+                toggleSaved={toggleSaved}
+                openDetail={openDetail}
+              />
+            )}
+            {view === "all" && (
+              <AllActivities
+                activities={dbActivities}
+                saved={saved}
+                toggleSaved={toggleSaved}
                 openDetail={openDetail}
               />
             )}
@@ -175,21 +187,16 @@ export default function App() {
                 answers={answers}
                 onAnswer={answer}
                 onBack={() =>
-                  quizStep > 0
-                    ? setQuizStep(quizStep - 1)
-                    : navigate("home")
+                  quizStep ? setQuizStep(quizStep - 1) : navigate("home")
                 }
               />
             )}
             {view === "results" && (
               <Results
-                activities={resultActivities}
+                activities={ranked}
                 saved={saved}
                 toggleSaved={toggleSaved}
                 openDetail={openDetail}
-                answers={answers}
-                startQuiz={startQuiz}
-                allMode={resultsMode === "all"}
               />
             )}
             {view === "detail" && selected && (
@@ -197,7 +204,7 @@ export default function App() {
                 activity={selected}
                 isSaved={saved.includes(selected.id)}
                 toggleSaved={() => toggleSaved(selected.id)}
-                back={() => navigate("results")}
+                back={() => navigate(detailBack)}
               />
             )}
             {view === "saved" && (
@@ -205,14 +212,13 @@ export default function App() {
                 activities={ranked}
                 saved={saved}
                 openDetail={openDetail}
-                openAll={openAll}
-                startQuiz={startQuiz}
+                openAll={() => navigate("all")}
               />
             )}
           </>
         )}
       </main>
-      <Footer navigate={navigate} startQuiz={startQuiz} />
+      {view !== "quiz" && <Footer navigate={navigate} />}
     </div>
   );
 }

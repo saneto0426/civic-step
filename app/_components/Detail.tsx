@@ -120,10 +120,10 @@ export default function Detail({
               <div className="flex items-end justify-between">
                 <div>
                   <small className="font-bold tracking-wider text-[#7a8983]">
-                    募集状況
+                    あなたとのマッチ度
                   </small>
                   <strong className="mt-1 block font-serif text-4xl text-[#075b3a]">
-                    募集中
+                    {activity.match}%
                   </strong>
                 </div>
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#e8f2d8] text-[#075b3a]">
@@ -133,11 +133,11 @@ export default function Detail({
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e6ebe7]">
                 <div
                   className="h-full rounded-full bg-[#8fbd54]"
-                  style={{ width: "100%" }}
+                  style={{ width: `${activity.match}%` }}
                 />
               </div>
               <p className="mt-5 text-xs leading-6 text-[#687a73]">
-                詳細を確認して、参加を検討してください。
+                診断に基づくマッチ度です。詳細を確認して参加を検討してください。
               </p>
               <button
                 onClick={() => setShowApply(true)}

@@ -44,8 +44,8 @@ export default function Header({
             ホーム
           </button>
           <button
-            onClick={startQuiz}
-            className={`nav-link ${view === "quiz" ? "active" : ""}`}
+            onClick={() => navigate("search")}
+            className={`nav-link ${view === "search" ? "active" : ""}`}
           >
             活動を探す
           </button>
@@ -85,7 +85,7 @@ export default function Header({
               ホーム
             </button>
             <button
-              onClick={startQuiz}
+              onClick={() => navigate("search")}
               className="rounded-xl px-4 py-3 text-left font-bold"
             >
               活動を探す
@@ -95,6 +95,12 @@ export default function Header({
               className="rounded-xl px-4 py-3 text-left font-bold"
             >
               保存した活動（{savedCount}）
+            </button>
+            <button
+              onClick={startQuiz}
+              className="btn-primary mt-2 justify-center"
+            >
+              診断を始める <Icon name="arrow" size={17} />
             </button>
           </div>
         </div>

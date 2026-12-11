@@ -1,1 +1,1 @@
-export type View = "home" | "quiz" | "results" | "detail" | "saved";
+export type View = "home" | "search" | "all" | "quiz" | "results" | "detail" | "saved";
