@@ -4,11 +4,11 @@ import Icon from "./Icon";
 
 export default function Home({
   activities,
-  startQuiz,
+  openAll,
   openDetail,
 }: {
   activities: Activity[];
-  startQuiz: () => void;
+  openAll: () => void;
   openDetail: (a: Activity) => void;
 }) {
   const featured = activities[0];
@@ -45,13 +45,13 @@ export default function Home({
               </span>
             </h1>
             <p className="mt-9 max-w-[540px] text-base leading-8 text-[#536a62] md:text-lg">
-              「興味はあるけど、何から始めればいい？」
+              興味のある活動を探して、気軽に社会参加を始められます。
               <br className="hidden sm:block" />
-              いくつかの質問に答えるだけで、あなたに合う社会参加が見つかります。
+              参加しやすいボランティアを一覧から選べます。
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button onClick={startQuiz} className="btn-primary group">
-                30秒でぴったりの活動を探す
+              <button onClick={openAll} className="btn-primary group">
+                ボランティアを探す
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition-transform group-hover:translate-x-1">
                   <Icon name="arrow" size={18} />
                 </span>
@@ -129,26 +129,24 @@ export default function Home({
             <div>
               <p className="eyebrow text-[#dcf26b]">HOW IT WORKS</p>
               <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight md:text-5xl">
-                あなたの「やってみたい」を
-                <br />
-                3ステップで形に。
+                活動を探す3ステップ。
               </h2>
               <p className="mt-6 max-w-md leading-7 text-white/65">
-                難しい準備はいりません。今の気持ちや興味を起点に、無理なく始められる活動をご案内します。
+                難しい準備はいりません。気になる活動を選んで、内容を確認し、公式窓口から申し込めます。
               </p>
             </div>
             <div className="grid gap-px overflow-hidden rounded-2xl bg-white/15 md:grid-cols-3">
               {[
                 [
                   "01",
-                  "答える",
-                  "興味や使える時間など、かんたんな4つの質問に回答。",
+                  "探す",
+                  "今週始められる活動や、すべての活動を一覧から確認。",
                   "target",
                 ],
                 [
                   "02",
-                  "見つける",
-                  "あなたらしさに合う活動を、マッチ度と一緒に提案。",
+                  "比べる",
+                  "開催日、場所、所要時間、得られる経験を確認。",
                   "sparkle",
                 ],
                 [
@@ -191,14 +189,14 @@ export default function Home({
               </h2>
             </div>
             <button
-              onClick={startQuiz}
+              onClick={openAll}
               className="flex items-center gap-2 self-start border-b border-[#075b3a] pb-1 text-sm font-bold text-[#075b3a]"
             >
               すべての活動を見る <Icon name="arrow" size={16} />
             </button>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {activities.map((activity) => (
+            {activities.slice(0, 6).map((activity) => (
               <ActivityCard
                 key={activity.id}
                 activity={activity}

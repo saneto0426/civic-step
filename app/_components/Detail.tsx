@@ -23,7 +23,7 @@ export default function Detail({
           className="flex items-center gap-2 text-sm font-bold text-[#60736b] hover:text-[#075b3a]"
         >
           <Icon name="chevron" className="rotate-180" size={17} />
-          おすすめ一覧へ戻る
+          ボランティア一覧へ戻る
         </button>
       </div>
       <div className="mx-auto max-w-[1180px] px-5 md:px-8">
@@ -120,10 +120,10 @@ export default function Detail({
               <div className="flex items-end justify-between">
                 <div>
                   <small className="font-bold tracking-wider text-[#7a8983]">
-                    あなたとのマッチ度
+                    募集状況
                   </small>
                   <strong className="mt-1 block font-serif text-4xl text-[#075b3a]">
-                    {activity.match}%
+                    募集中
                   </strong>
                 </div>
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#e8f2d8] text-[#075b3a]">
@@ -133,11 +133,11 @@ export default function Detail({
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e6ebe7]">
                 <div
                   className="h-full rounded-full bg-[#8fbd54]"
-                  style={{ width: `${activity.match}%` }}
+                  style={{ width: "100%" }}
                 />
               </div>
               <p className="mt-5 text-xs leading-6 text-[#687a73]">
-                あなたの興味と希望する参加ペースに、とてもよく合っています。
+                詳細を確認して、参加を検討してください。
               </p>
               <button
                 onClick={() => setShowApply(true)}

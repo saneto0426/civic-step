@@ -6,11 +6,13 @@ export default function Saved({
   activities,
   saved,
   openDetail,
+  openAll,
   startQuiz,
 }: {
   activities: Activity[];
   saved: (string | number)[];
   openDetail: (a: Activity) => void;
+  openAll: () => void;
   startQuiz: () => void;
 }) {
   const items = activities.filter((a) => saved.includes(a.id));
@@ -43,7 +45,7 @@ export default function Saved({
             まだ保存した活動はありません
           </h2>
           <p className="mt-3 text-sm text-[#718079]">
-            まずは診断して、気になる活動を見つけてみましょう。
+            ボランティア一覧から、気になる活動を探してみましょう。
           </p>
           <button onClick={startQuiz} className="btn-primary mt-7">
             活動を探す <Icon name="arrow" size={17} />

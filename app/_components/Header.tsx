@@ -45,7 +45,7 @@ export default function Header({
           </button>
           <button
             onClick={startQuiz}
-            className={`nav-link ${view === "quiz" || view === "results" ? "active" : ""}`}
+            className={`nav-link ${view === "quiz" ? "active" : ""}`}
           >
             活動を探す
           </button>
@@ -60,8 +60,11 @@ export default function Header({
               </span>
             )}
           </button>
-          <button onClick={startQuiz} className="btn-primary !px-5 !py-2.5">
-            30秒で診断する <Icon name="arrow" size={17} />
+          <button
+            onClick={startQuiz}
+            className="btn-primary !px-5 !py-2.5"
+          >
+            診断を始める <Icon name="arrow" size={17} />
           </button>
         </nav>
         <button
