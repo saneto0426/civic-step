@@ -6,7 +6,16 @@ export function rankActivities(
 ): Activity[] {
   if (!answers || answers.length === 0) return activities;
 
-  const [interest, frequency, goal, area] = answers;
+  const [
+    interest,
+    frequency,
+    goal,
+    area,
+    companion,
+    preparation,
+    atmosphere,
+    priority,
+  ] = answers;
 
   return activities
     .map((activity) => {
@@ -65,6 +74,60 @@ export function rankActivities(
         else if (area.includes("相模原") && activity.place.includes("相模原"))
           score += 3;
         else score += 1;
+      }
+
+      // Q5: 一緒に活動したい相手
+      if (companion) {
+        const companionKeyword =
+          companion === "子どもたち"
+            ? "子ども"
+            : companion === "地域の人"
+              ? "地域"
+              : companion === "学生や仲間"
+                ? "チーム"
+                : "支援";
+        if (text.includes(companionKeyword)) score += 4;
+      }
+
+      // Q6: 準備のしやすさ
+      if (preparation) {
+        if (
+          preparation.includes("準備はほぼ不要") &&
+          (text.includes("初心者") || text.includes("単発"))
+        )
+          score += 4;
+        else if (
+          preparation.includes("研修") &&
+          (text.includes("研修") || text.includes("説明"))
+        )
+          score += 4;
+        else score += 2;
+      }
+
+      // Q7: 活動の雰囲気
+      if (atmosphere) {
+        const atmosphereKeyword =
+          atmosphere.includes("地域交流")
+            ? "交流"
+            : atmosphere.includes("計画")
+              ? "企画"
+              : atmosphere.includes("体を動かす")
+                ? "環境"
+                : "課題";
+        if (text.includes(atmosphereKeyword)) score += 3;
+      }
+
+      // Q8: 活動を通して大事にしたいこと
+      if (priority) {
+        const priorityKeyword =
+          priority.includes("成長")
+            ? "成長"
+            : priority.includes("つながり")
+              ? "交流"
+              : priority.includes("貢献")
+                ? "地域"
+                : "楽し";
+        if (text.includes(priorityKeyword) || text.includes("就活")) score += 3;
       }
 
       return {

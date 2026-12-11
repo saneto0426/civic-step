@@ -6,19 +6,14 @@ export default function Results({
   saved,
   toggleSaved,
   openDetail,
-  answers,
-  startQuiz,
-  allMode,
 }: {
   activities: Activity[];
   saved: (string | number)[];
   toggleSaved: (id: string | number) => void;
   openDetail: (a: Activity) => void;
-  answers: string[];
-  startQuiz: () => void;
-  allMode: boolean;
 }) {
-  const allActivities = activities;
+  const topThree = activities.slice(0, 3);
+  const allActivities = topThree;
 
   return (
     <section className="pb-24">
@@ -27,28 +22,24 @@ export default function Results({
           <Icon name="sparkle" size={26} />
         </span>
         <p className="mt-6 text-xs font-bold tracking-[.18em] text-[#dcf26b]">
-          {allMode ? "CIVIC STEP ACTIVITIES" : "YOUR CIVIC MATCH"}
+          YOUR CIVIC MATCH
         </p>
         <h1 className="mt-3 font-serif text-4xl font-semibold md:text-5xl">
-          {allMode
-            ? "ボランティア一覧"
-            : "あなたに合う活動が見つかりました。"}
+          あなたに合う活動が見つかりました。
         </h1>
         <p className="mx-auto mt-5 max-w-xl leading-7 text-white/65">
-          {allMode
-            ? "気になる活動を選んで、詳しい内容を確認できます。"
-            : `「${answers[0] || "興味分野"}」をもとに選んだおすすめです。`}
+          診断に基づいて選んだ上位{topThree.length}件です。
         </p>
       </div>
       <div className="mx-auto max-w-[1060px] px-5 md:px-8">
         <div className="-mt-7 flex items-center justify-between rounded-2xl border border-[#075b3a]/10 bg-white px-5 py-4 shadow-sm">
           <span className="text-sm text-[#65766f]">
             <strong className="text-[#163229]">{allActivities.length}件</strong>
-            の活動
+            のおすすめ
           </span>
         </div>
         <div className="mt-8 space-y-5">
-          {allActivities.map((activity) => (
+          {allActivities.map((activity, index) => (
             <article
               key={activity.id}
               className="grid overflow-hidden rounded-2xl border border-[#dce3dc] bg-white transition hover:-translate-y-0.5 hover:shadow-lg md:grid-cols-[300px_1fr]"
@@ -60,7 +51,7 @@ export default function Results({
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <span className="absolute left-4 top-4 rounded-full bg-[#dcf26b] px-3 py-1.5 text-xs font-extrabold text-[#075b3a]">
-                  活動
+                  #{index + 1} おすすめ
                 </span>
               </div>
               <div className="p-6 md:p-8">
@@ -72,6 +63,14 @@ export default function Results({
                     <h2 className="mt-2 font-serif text-2xl font-semibold">
                       {activity.title}
                     </h2>
+                  </div>
+                  <div className="shrink-0 text-center">
+                    <strong className="font-serif text-2xl text-[#075b3a]">
+                      {activity.match}%
+                    </strong>
+                    <small className="block text-[9px] font-bold tracking-wider text-[#82908b]">
+                      MATCH
+                    </small>
                   </div>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#64756e]">

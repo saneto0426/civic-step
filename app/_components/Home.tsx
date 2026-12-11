@@ -5,10 +5,12 @@ import Icon from "./Icon";
 export default function Home({
   activities,
   openAll,
+  startQuiz,
   openDetail,
 }: {
   activities: Activity[];
   openAll: () => void;
+  startQuiz: () => void;
   openDetail: (a: Activity) => void;
 }) {
   const featured = activities[0];
@@ -50,8 +52,8 @@ export default function Home({
               参加しやすいボランティアを一覧から選べます。
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button onClick={openAll} className="btn-primary group">
-                ボランティアを探す
+              <button onClick={startQuiz} className="btn-primary group">
+                診断を始める
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition-transform group-hover:translate-x-1">
                   <Icon name="arrow" size={18} />
                 </span>

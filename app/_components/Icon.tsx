@@ -13,6 +13,7 @@ export type IconName =
   | "menu"
   | "people"
   | "quote"
+  | "search"
   | "sparkle"
   | "target"
   | "x";
@@ -81,6 +82,12 @@ export default function Icon({
       <>
         <path d="M9 11H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9a4 4 0 0 0-4-4" />
         <path d="M21 11h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9a4 4 0 0 0-4-4" />
+      </>
+    ),
+    search: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
       </>
     ),
     sparkle: (
