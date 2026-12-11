@@ -1,7 +1,13 @@
 import Icon from "./Icon";
 import type { View } from "../_data/types";
 
-export default function Footer({ navigate }: { navigate: (v: View) => void }) {
+export default function Footer({
+  navigate,
+  startQuiz,
+}: {
+  navigate: (v: View) => void;
+  startQuiz: () => void;
+}) {
   return (
     <footer className="bg-[#082e22] px-5 py-14 text-white md:px-8">
       <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-10 md:flex-row">
@@ -24,7 +30,10 @@ export default function Footer({ navigate }: { navigate: (v: View) => void }) {
           <button onClick={() => navigate("home")} className="hover:text-white">
             ホーム
           </button>
-          <button onClick={() => navigate("quiz")} className="hover:text-white">
+          <button
+            onClick={startQuiz}
+            className="hover:text-white"
+          >
             活動を探す
           </button>
           <button

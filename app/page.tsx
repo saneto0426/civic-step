@@ -22,6 +22,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | number | null>(null);
   const [saved, setSaved] = useState<(string | number)[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [resultsMode, setResultsMode] = useState<"all" | "matched">("all");
 
   // Supabaseから活動データと口コミを取得して同期
   useEffect(() => {
@@ -96,13 +97,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [view]);
 
-  // 回答に応じてスコア計算＆ソートされた活動一覧
   const ranked = rankActivities(dbActivities, answers);
+  const resultActivities =
+    resultsMode === "all" ? dbActivities : ranked.slice(0, 3);
   const selected = ranked.find((a) => a.id === selectedId) || ranked[0];
 
   const navigate = (next: View) => {
     setView(next);
     setMobileMenu(false);
+  };
+
+  const openAll = () => {
+    setResultsMode("all");
+    navigate("results");
   };
 
   const startQuiz = () => {
@@ -115,9 +122,12 @@ export default function App() {
     const next = [...answers];
     next[quizStep] = value;
     setAnswers(next);
-    if (quizStep < quiz.length - 1)
+    if (quizStep < quiz.length - 1) {
       setTimeout(() => setQuizStep(quizStep + 1), 140);
-    else setTimeout(() => navigate("results"), 220);
+    } else {
+      setResultsMode("matched");
+      setTimeout(() => navigate("results"), 220);
+    }
   };
 
   const openDetail = (activity: Activity) => {
@@ -155,7 +165,7 @@ export default function App() {
             {view === "home" && (
               <Home
                 activities={ranked}
-                startQuiz={startQuiz}
+                openAll={openAll}
                 openDetail={openDetail}
               />
             )}
@@ -165,18 +175,21 @@ export default function App() {
                 answers={answers}
                 onAnswer={answer}
                 onBack={() =>
-                  quizStep ? setQuizStep(quizStep - 1) : navigate("home")
+                  quizStep > 0
+                    ? setQuizStep(quizStep - 1)
+                    : navigate("home")
                 }
               />
             )}
             {view === "results" && (
               <Results
-                activities={ranked}
-                answers={answers}
+                activities={resultActivities}
                 saved={saved}
                 toggleSaved={toggleSaved}
                 openDetail={openDetail}
+                answers={answers}
                 startQuiz={startQuiz}
+                allMode={resultsMode === "all"}
               />
             )}
             {view === "detail" && selected && (
@@ -192,13 +205,14 @@ export default function App() {
                 activities={ranked}
                 saved={saved}
                 openDetail={openDetail}
+                openAll={openAll}
                 startQuiz={startQuiz}
               />
             )}
           </>
         )}
       </main>
-      {view !== "quiz" && <Footer navigate={navigate} />}
+      <Footer navigate={navigate} startQuiz={startQuiz} />
     </div>
   );
 }
