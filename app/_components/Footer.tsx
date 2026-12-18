@@ -43,7 +43,7 @@ export default function Footer({
         </div>
       </div>
       <div className="mx-auto mt-12 flex max-w-[1240px] flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[10px] text-white/35 sm:flex-row">
-        <span>© 2026 Aoyama Gakuin University. Prototype.</span>
+        <span>2026 近畿大学 情報学部2年生｜授業課題プロトタイプ</span>
         <span>地の塩、世の光</span>
       </div>
     </footer>
