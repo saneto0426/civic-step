@@ -61,6 +61,21 @@ export default function App() {
               t.includes("単発") ||
               t.includes("週末"),
           ) || "相談可";
+        const defaultGrowth = [
+          "チームワーク",
+          "社会課題への理解",
+          "実践的な行動力",
+        ];
+        const reviewGrowth = Array.from(
+          new Set(
+            relatedReviews
+              .map((review) => review.growth_point)
+              .filter((point) => Boolean(point)),
+          ),
+        );
+        const growth = [...reviewGrowth, ...defaultGrowth]
+          .filter((point, index, points) => points.indexOf(point) === index)
+          .slice(0, 3);
 
         return {
           id: row.id,
@@ -75,10 +90,7 @@ export default function App() {
             "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80",
           description: row.description,
           tags,
-          growth:
-            relatedReviews.length > 0
-              ? relatedReviews.map((r) => r.growth_point)
-              : ["チームワーク", "社会課題への理解", "実践的な行動力"],
+          growth,
           external_url:
             row.external_url || "https://aoyama-portal.aoyama.ac.jp/",
           reviews: relatedReviews,
