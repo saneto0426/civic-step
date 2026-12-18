@@ -48,6 +48,47 @@
 - **ホスティング**: Vercel (Free Tier)
 - **認証・管理画面**: MVP対象外（デモデータおよび閲覧専用）
 
+### ファイル構成
+
+```text
+civic-step/
+├── app/
+│   ├── _components/
+│   │   ├── AllActivities.tsx  # すべての活動一覧
+│   │   ├── Detail.tsx         # 活動詳細・口コミ・申し込み案内
+│   │   ├── Footer.tsx         # フッター
+│   │   ├── Header.tsx         # 共通ヘッダー・ナビゲーション
+│   │   ├── Home.tsx           # ホーム画面
+│   │   ├── Icon.tsx           # アイコンコンポーネント
+│   │   ├── Quiz.tsx           # 診断画面
+│   │   ├── Results.tsx        # 診断結果・おすすめ上位3件
+│   │   ├── Saved.tsx          # 保存した活動一覧
+│   │   └── SearchActivities.tsx # 活動検索画面
+│   ├── _data/
+│   │   ├── mock-data.ts       # Activity・Review型と診断設問
+│   │   └── types.ts           # 画面遷移用の型定義
+│   ├── globals.css            # グローバルスタイル
+│   ├── index.css              # 共通レイアウト・コンポーネントスタイル
+│   ├── layout.tsx             # Next.js共通レイアウト
+│   └── page.tsx               # 画面状態・Supabase取得・遷移管理
+├── lib/
+│   ├── matching.ts            # 診断回答と活動のマッチ度計算
+│   └── supabase.ts            # Supabaseクライアント設定
+├── public/                    # 静的ファイル
+├── .env.local                 # Supabase接続情報（Git管理対象外）
+├── next.config.ts             # Next.js設定
+├── package.json               # 依存パッケージ・npmスクリプト
+└── README.md                  # プロジェクト説明
+```
+
+主要なデータフローは次のとおりです。
+
+1. [app/page.tsx](app/page.tsx)からSupabaseの`activities`と`reviews`を取得する。
+2. 取得した活動情報を[app/_data/mock-data.ts](app/_data/mock-data.ts)の`Activity`型に整形する。
+3. 診断回答がある場合は[lib/matching.ts](lib/matching.ts)でマッチ度を計算し、上位順に並べ替える。
+4. [app/_components](app/_components)配下の画面コンポーネントへ活動データを渡して表示する。
+5. 保存操作は現在、[app/page.tsx](app/page.tsx)のReact状態として管理している。リロード後も保持する場合は`localStorage`またはSupabaseテーブルが必要。
+
 ---
 
 ## 4. MVP機能要件 (Scope)

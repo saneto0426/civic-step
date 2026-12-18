@@ -19,7 +19,7 @@ export function rankActivities(
 
   return activities
     .map((activity) => {
-      let score = 68;
+      let score = 48;
       const text = [
         activity.title,
         activity.category,
@@ -28,11 +28,15 @@ export function rankActivities(
         activity.description,
         ...(activity.tags || []),
       ].join(" ");
+      const matchKey = `${activity.id}:${activity.title}`;
+      const smallVariation =
+        Array.from(matchKey).reduce((sum, char) => sum + char.charCodeAt(0), 0) %
+        5;
 
       // Q1: 興味分野
       if (interest) {
         const keyword = interest.split("・")[0]; // 「環境」「教育」「地域」「福祉」
-        if (text.includes(keyword)) score += 14;
+        if (text.includes(keyword)) score += 12;
       }
 
       // Q2: 参加頻度
@@ -41,10 +45,10 @@ export function rankActivities(
           frequency.includes("1回") &&
           (text.includes("単発") || text.includes("週末"))
         )
-          score += 8;
-        else if (frequency.includes("週") && text.includes("週")) score += 8;
-        else if (frequency.includes("月") && text.includes("月")) score += 8;
-        else score += 4;
+          score += 7;
+        else if (frequency.includes("週") && text.includes("週")) score += 7;
+        else if (frequency.includes("月") && text.includes("月")) score += 7;
+        else score += 3;
       }
 
       // Q3: 得たい経験
@@ -53,15 +57,15 @@ export function rankActivities(
           goal.includes("就活") &&
           (text.includes("就活") || text.includes("企画"))
         )
-          score += 6;
+          score += 5;
         else if (
           goal.includes("出会い") &&
           (text.includes("交流") ||
             text.includes("チーム") ||
             text.includes("コミュニケーション"))
         )
-          score += 6;
-        else score += 3;
+          score += 5;
+        else score += 2;
       }
 
       // Q4: エリア
@@ -70,10 +74,10 @@ export function rankActivities(
           area.includes("青山") &&
           (activity.place.includes("青山") || activity.place.includes("渋谷"))
         )
-          score += 3;
+          score += 4;
         else if (area.includes("相模原") && activity.place.includes("相模原"))
-          score += 3;
-        else score += 1;
+          score += 4;
+        else score += 2;
       }
 
       // Q5: 一緒に活動したい相手
@@ -95,12 +99,12 @@ export function rankActivities(
           preparation.includes("準備はほぼ不要") &&
           (text.includes("初心者") || text.includes("単発"))
         )
-          score += 4;
+          score += 3;
         else if (
           preparation.includes("研修") &&
           (text.includes("研修") || text.includes("説明"))
         )
-          score += 4;
+          score += 3;
         else score += 2;
       }
 
@@ -132,7 +136,7 @@ export function rankActivities(
 
       return {
         ...activity,
-        match: Math.min(score, 99),
+        match: Math.min(score + smallVariation, 96),
       };
     })
     .sort((a, b) => b.match - a.match);
