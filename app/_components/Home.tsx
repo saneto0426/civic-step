@@ -24,7 +24,7 @@ export default function Home({
           <div className="relative z-10">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#075b3a]/15 bg-white/70 px-4 py-2 text-xs font-bold text-[#075b3a]">
               <Icon name="sparkle" size={15} />{" "}
-              青学生のためのボランティアマッチング
+              ボランティアに参加したいけれど、何を選べばよいかわからないあなたへ
             </div>
             <h1 className="font-serif text-[clamp(3rem,6vw,5.7rem)] font-semibold leading-[1.03] tracking-[-.055em] text-[#0a593b]">
               小さな一歩が、
@@ -47,9 +47,9 @@ export default function Home({
               </span>
             </h1>
             <p className="mt-9 max-w-[540px] text-base leading-8 text-[#536a62] md:text-lg">
-              興味のある活動を探して、気軽に社会参加を始められます。
+              ボランティアに参加したいけれど、何をしたらよいのかわからない。
               <br className="hidden sm:block" />
-              参加しやすいボランティアを一覧から選べます。
+              興味やライフスタイルに合う活動を見つけられるよう、CivicStepがサポートします。
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button onClick={startQuiz} className="btn-primary group">
