@@ -1,3 +1,9 @@
+---
+### 注意点：配布ZIPとSupabase接続について
+
+Supabaseの接続キーは機密情報として扱うため、このプロジェクトのZIPには`.env.local`をまとめていません。そのため、ZIPを展開してローカルでこのアプリを実行した場合、Supabaseとの連携ができず、データベースの活動・口コミデータが表示されません。**またそもそもページが表示されません**
+---
+
 # civic-step
 
 2026年度社会情報学実習2の成果物
@@ -87,8 +93,6 @@ civic-step/
 3. 診断回答がある場合は[lib/matching.ts](lib/matching.ts)でマッチ度を計算し、上位順に並べ替える。
 4. [app/\_components](app/_components)配下の画面コンポーネントへ活動データを渡して表示する。
 5. 保存操作は現在、[app/page.tsx](app/page.tsx)のReact状態として管理している。リロード後も保持する場合は`localStorage`またはSupabaseテーブルが必要。
-
----
 
 ## 4. MVP機能要件 (Scope)
 
