@@ -107,12 +107,27 @@ export default function Detail({
             </div>
             <div className="mt-14 rounded-2xl bg-[#e9efe5] p-7 md:p-9">
               <Icon name="quote" className="text-[#0a754a]" />
-              <blockquote className="mt-5 font-serif text-xl leading-9">
-                最初は一人で不安でしたが、スタッフの方が話しかけてくれてすぐ馴染めました。授業だけでは出会えない地域の方と話せたのが一番の収穫です。
-              </blockquote>
-              <p className="mt-5 text-xs font-bold text-[#547067]">
-                国際政治経済学部 2年・初参加
-              </p>
+              {activity.reviews && activity.reviews.length > 0 ? (
+                <div className="mt-5 space-y-6">
+                  {activity.reviews.slice(0, 5).map((review) => (
+                    <div
+                      key={review.id}
+                      className="border-b border-[#cbd8cb] pb-6 last:border-b-0 last:pb-0"
+                    >
+                      <blockquote className="font-serif text-xl leading-9">
+                        {review.content}
+                      </blockquote>
+                      <p className="mt-5 text-xs font-bold text-[#547067]">
+                        {review.user_faculty}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <blockquote className="mt-5 font-serif text-xl leading-9">
+                  まだ口コミはありません。
+                </blockquote>
+              )}
             </div>
           </div>
           <aside className="lg:sticky lg:top-24 lg:self-start">
